@@ -1,0 +1,91 @@
+<h2 class="sr-only">Sadə kalkulyator</h2>
+<div style="max-width: 320px; margin: 1.5rem auto; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden;">
+  <div style="background: var(--color-background-secondary); padding: 1rem 1.25rem; text-align: right; min-height: 72px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;">
+    <div id="expr" style="font-size: 13px; color: var(--color-text-tertiary); min-height: 18px; word-break: break-all;"></div>
+    <div id="display" style="font-size: 32px; font-weight: 500; color: var(--color-text-primary); word-break: break-all;">0</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--color-border-tertiary);">
+    <button onclick="clear_()" style="grid-column: span 2; padding: 18px; font-size: 16px; background: var(--color-background-secondary); border: none; cursor: pointer; color: var(--color-text-danger); font-weight: 500;" onmouseover="this.style.background='var(--color-background-tertiary)'" onmouseout="this.style.background='var(--color-background-secondary)'">AC</button>
+    <button onclick="input('/')" style="padding: 18px; font-size: 18px; background: var(--color-background-secondary); border: none; cursor: pointer; color: var(--color-text-info); font-weight: 500;" onmouseover="this.style.background='var(--color-background-tertiary)'" onmouseout="this.style.background='var(--color-background-secondary)'">÷</button>
+    <button onclick="input('*')" style="padding: 18px; font-size: 18px; background: var(--color-background-secondary); border: none; cursor: pointer; color: var(--color-text-info); font-weight: 500;" onmouseover="this.style.background='var(--color-background-tertiary)'" onmouseout="this.style.background='var(--color-background-secondary)'">×</button>
+
+    <button onclick="input('7')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">7</button>
+    <button onclick="input('8')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">8</button>
+    <button onclick="input('9')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">9</button>
+    <button onclick="input('-')" style="padding: 18px; font-size: 18px; background: var(--color-background-secondary); border: none; cursor: pointer; color: var(--color-text-info); font-weight: 500;" onmouseover="this.style.background='var(--color-background-tertiary)'" onmouseout="this.style.background='var(--color-background-secondary)'">−</button>
+
+    <button onclick="input('4')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">4</button>
+    <button onclick="input('5')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">5</button>
+    <button onclick="input('6')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">6</button>
+    <button onclick="input('+')" style="padding: 18px; font-size: 18px; background: var(--color-background-secondary); border: none; cursor: pointer; color: var(--color-text-info); font-weight: 500;" onmouseover="this.style.background='var(--color-background-tertiary)'" onmouseout="this.style.background='var(--color-background-secondary)'">+</button>
+
+    <button onclick="input('1')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">1</button>
+    <button onclick="input('2')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">2</button>
+    <button onclick="input('3')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">3</button>
+    <button onclick="calculate()" style="grid-row: span 2; padding: 18px; font-size: 22px; background: var(--color-background-info); border: none; cursor: pointer; color: var(--color-text-info); font-weight: 500;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">=</button>
+
+    <button onclick="input('0')" style="grid-column: span 2; padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary); text-align: left; padding-left: 28px;" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">0</button>
+    <button onclick="input('.')" style="padding: 18px; font-size: 18px; background: var(--color-background-primary); border: none; cursor: pointer; color: var(--color-text-primary);" onmouseover="this.style.background='var(--color-background-secondary)'" onmouseout="this.style.background='var(--color-background-primary)'">.</button>
+  </div>
+</div>
+
+<script>
+let expr = '';
+let justCalc = false;
+
+function update() {
+  const disp = document.getElementById('display');
+  const exprEl = document.getElementById('expr');
+  const ops = ['+','-','*','/'];
+  const last = expr.slice(-1);
+  const isOp = ops.includes(last);
+  if (!expr) { disp.textContent = '0'; exprEl.textContent = ''; return; }
+  exprEl.textContent = expr.replace(/\*/g,'×').replace(/\//g,'÷');
+  if (isOp) { disp.textContent = ''; return; }
+  try {
+    let val = Function('"use strict"; return (' + expr + ')')();
+    disp.textContent = parseFloat(val.toFixed(10)).toString();
+  } catch(e) { disp.textContent = expr.replace(/\*/g,'×').replace(/\//g,'÷'); }
+}
+
+function input(v) {
+  const ops = ['+','-','*','/'];
+  const last = expr.slice(-1);
+  if (justCalc && !ops.includes(v)) { expr = ''; }
+  justCalc = false;
+  if (ops.includes(v) && ops.includes(last)) { expr = expr.slice(0,-1); }
+  if (v === '.' && expr.split(/[\+\-\*\/]/).pop().includes('.')) return;
+  expr += v;
+  update();
+}
+
+function calculate() {
+  if (!expr) return;
+  try {
+    let val = Function('"use strict"; return (' + expr + ')')();
+    val = parseFloat(val.toFixed(10));
+    document.getElementById('expr').textContent = expr.replace(/\*/g,'×').replace(/\//g,'÷') + ' =';
+    document.getElementById('display').textContent = val.toString();
+    expr = val.toString();
+    justCalc = true;
+  } catch(e) {
+    document.getElementById('display').textContent = 'Xəta';
+    expr = '';
+  }
+}
+
+function clear_() {
+  expr = '';
+  justCalc = false;
+  update();
+}
+
+document.addEventListener('keydown', e => {
+  if ('0123456789'.includes(e.key)) input(e.key);
+  else if (['+','-','*','/'].includes(e.key)) input(e.key);
+  else if (e.key === '.') input('.');
+  else if (e.key === 'Enter' || e.key === '=') calculate();
+  else if (e.key === 'Escape') clear_();
+  else if (e.key === 'Backspace') { expr = expr.slice(0,-1); update(); }
+});
+</script>
